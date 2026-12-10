@@ -9,8 +9,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        php-version: ["8.2", "8.3"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
     steps:
       - uses: actions/checkout@v4
 
@@ -22,10 +23,12 @@ jobs:
         run: composer validate
 
       - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist
+        # Resolve dependencies for each PHP version instead of using a lock file
+        # generated on a newer PHP version.
+        run: composer update --no-interaction --prefer-dist
 
       - name: PHP lint
-        run: find src tests -name "*.php" -exec php -l {} +
+        run: find src tests -name "*.php" -print0 | xargs -0 -n1 php -l
 
       - name: PHPCS
         run: composer phpcs

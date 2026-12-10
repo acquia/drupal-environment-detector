@@ -29,6 +29,18 @@ In your project, require the plugin with Composer:
 
 `composer require acquia/drupal-environment-detector`
 
+## Development checks
+
+CI resolves dependencies separately on PHP 8.1 through 8.5, including the
+PHP_CodeSniffer Composer installer plugin. Run the same checks locally with:
+
+```bash
+composer update
+composer phpcs
+composer phpstan
+composer phpunit
+```
+
 # License
 
 Copyright (C) 2020 Acquia, Inc.
